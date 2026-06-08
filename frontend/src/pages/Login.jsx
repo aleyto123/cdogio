@@ -28,7 +28,8 @@ export function Login() {
       login(token, { email })
       navigate(from, { replace: true })
     } catch (err) {
-      setError('Correo o contraseña incorrectos. Intenta de nuevo.')
+      const serverMessage = err?.response?.data || err?.message || 'Correo o contraseña incorrectos. Intenta de nuevo.'
+      setError(typeof serverMessage === 'string' ? serverMessage : 'Correo o contraseña incorrectos. Intenta de nuevo.')
       console.error(err)
     } finally {
       setLoading(false)

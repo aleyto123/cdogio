@@ -23,7 +23,8 @@ export function Register() {
       setSuccess('Registro exitoso. Redirigiendo al inicio de sesión...')
       setTimeout(() => navigate('/login'), 1200)
     } catch (err) {
-      setError('No se pudo crear la cuenta. Revisa los datos e intenta de nuevo.')
+      const serverMessage = err?.response?.data || err?.message || 'No se pudo crear la cuenta. Revisa los datos e intenta de nuevo.'
+      setError(typeof serverMessage === 'string' ? serverMessage : 'No se pudo crear la cuenta. Revisa los datos e intenta de nuevo.')
       console.error(err)
     } finally {
       setLoading(false)
